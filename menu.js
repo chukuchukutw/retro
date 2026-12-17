@@ -5,7 +5,8 @@ const pages = {
     action: 'Visit the Café', next: 'cafe'
   },
   cafe: {
-    text: 'Caramel pudding with whipped cream and a cherry, served with a freshly brewed dark roast.',
+    title: 'Creamy Dream Sweatshirt',
+    text: 'A warm beige crewneck featuring a watercolor caramel pudding with whipped cream and a cherry.',
     action: 'Visit the Reading Room', next: 'reading'
   },
   reading: {
@@ -39,6 +40,20 @@ drawer.addEventListener('click', event => {
 });
 matchMedia('(max-width: 60rem)').addEventListener('change', () => drawer.close());
 
+const heroImage = document.querySelector('main img');
+const shopImage = {
+  src: heroImage.getAttribute('src'),
+  alt: heroImage.alt,
+  width: Number(heroImage.getAttribute('width')),
+  height: Number(heroImage.getAttribute('height'))
+};
+const cafeImage = {
+  src: 'creamy-dream.webp',
+  alt: 'Beige Creamy Dream sweatshirt with a watercolor pudding print',
+  width: 1400,
+  height: 788
+};
+
 function renderPage() {
   const key = location.hash.slice(1);
   const current = Object.hasOwn(pages, key) ? key : 'home';
@@ -48,8 +63,13 @@ function renderPage() {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.querySelector('h1').textContent = current === 'home' ? 'Grand Hotel Showa' : label;
+  document.querySelector('h1').textContent = current === 'home' ? 'Grand Hotel Showa' : (page.title ?? label);
   document.querySelector('article p').textContent = page.text;
+  const image = current === 'cafe' ? cafeImage : shopImage;
+  heroImage.alt = image.alt;
+  heroImage.width = image.width;
+  heroImage.height = image.height;
+  if (heroImage.getAttribute('src') !== image.src) heroImage.src = image.src;
   const action = document.querySelector('.action');
   action.textContent = page.action;
   action.href = '#' + page.next;
