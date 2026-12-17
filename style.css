@@ -105,3 +105,36 @@ img { width: 100%; height: auto; max-height: 74svh; object-fit: contain; display
 @media (prefers-reduced-motion: reduce) {
   dialog[open] { animation: none; }
 }
+
+.lookbook {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 75rem;
+  justify-self: center;
+  margin-top: clamp(1rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.lookbook h2 {
+  margin: 0 0 1.4rem;
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+}
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.5rem);
+}
+.lookbook-grid img {
+  max-width: none;
+  max-height: none;
+  mask-image: none;
+  padding: .35rem;
+  border: 1px solid var(--line);
+  background: #fffcf7;
+}
+@media (max-width: 60rem) {
+  .lookbook { max-width: 36rem; padding-inline: 3vw; }
+  .lookbook-grid { grid-template-columns: minmax(0, 1fr); }
+}

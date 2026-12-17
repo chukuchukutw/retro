@@ -40,7 +40,8 @@ drawer.addEventListener('click', event => {
 });
 matchMedia('(max-width: 60rem)').addEventListener('change', () => drawer.close());
 
-const heroImage = document.querySelector('main img');
+const heroImage = document.querySelector('main > img');
+const lookbook = document.querySelector('.lookbook');
 const shopImage = {
   src: heroImage.getAttribute('src'),
   alt: heroImage.alt,
@@ -65,6 +66,7 @@ function renderPage() {
   });
   document.querySelector('h1').textContent = current === 'home' ? 'Grand Hotel Showa' : (page.title ?? label);
   document.querySelector('article p').textContent = page.text;
+  lookbook.hidden = current !== 'cafe';
   const image = current === 'cafe' ? cafeImage : shopImage;
   heroImage.alt = image.alt;
   heroImage.width = image.width;
