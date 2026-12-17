@@ -138,3 +138,26 @@ img { width: 100%; height: auto; max-height: 74svh; object-fit: contain; display
   .lookbook { max-width: 36rem; padding-inline: 3vw; }
   .lookbook-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.size-chart {
+  max-width: 36rem;
+  margin: clamp(2.5rem, 6vw, 5rem) auto 0;
+}
+.size-chart table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.size-chart caption {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.size-chart th,
+.size-chart td {
+  padding: .85rem clamp(.45rem, 2vw, 1rem);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.size-chart th:first-child { text-align: left; }
+.size-chart thead { background: #f0ece3; }
+.size-chart tbody th { font-weight: normal; }
