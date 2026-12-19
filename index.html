@@ -6,6 +6,7 @@
   <title>Grand Hotel Showa</title>
   <link rel="stylesheet" href="style.css?v=cafe-size">
   <script src="menu.js?v=cafe-gallery" defer></script>
+    <script src="main.js?v=cafe-gallery" defer></script>
 </head>
 <body>
   <header>
@@ -35,13 +36,39 @@
     <section class="lookbook" aria-labelledby="lookbook-title" hidden>
       <h2 id="lookbook-title">How It Looks On (示範：L Size)</h2>
       <div class="lookbook-grid">
-        <img src="look-front.webp" width="1920" height="1080" loading="lazy"
+        <img src="look-front.webp" class="gallery-img" width="1920" height="1080" loading="lazy"
              alt="Front view of the Creamy Dream sweatshirt with jeans">
-        <img src="look-side.webp" width="1920" height="1080" loading="lazy"
+        <img src="look-side.webp" class="gallery-img" width="1920" height="1080" loading="lazy"
              alt="Angled view showing the sweatshirt’s drape and sleeves">
-        <img src="look-casual.webp" width="1920" height="1080" loading="lazy"
+        <img src="look-casual.webp" class="gallery-img" width="1920" height="1080" loading="lazy"
              alt="Relaxed fit of the sweatshirt by a blue railing">
       </div>
+
+
+      <h2 id="lookbook-title"><br/>M Size</h2>
+      <div class="lookbook-grid2">
+        <img src="Msize.png" class="gallery-img" width="1920" height="1080" loading="lazy"
+             alt="Front view of the Creamy Dream sweatshirt with jeans">
+        <img src="Msize2.png" class="gallery-img" width="1920" height="1080" loading="lazy"
+             alt="Angled view showing the sweatshirt’s drape and sleeves">
+      </div>
+         <h2 id="lookbook-title"><br/>L Size</h2>
+      <div class="lookbook-grid2">
+        <img src="Lsize.png" class="gallery-img" width="1920" height="1080" loading="lazy"
+             alt="Front view of the Creamy Dream sweatshirt with jeans">
+        <img src="Lsize2.png" class="gallery-img" width="1920" height="1080" loading="lazy"
+             alt="Angled view showing the sweatshirt’s drape and sleeves">
+      </div>
+
+
+      <h2 id="lookbook-title"><br/>尺寸介紹影片</h2>
+      <div class="video-wrap">
+       <video autoplay muted playsinline loop controls  width="640" preload="metadata">
+       <source src="尺寸影片.mp4" type="video/mp4" />
+       你的瀏覽器不支援影片播放。
+       </video>
+      </div>
+
       <div class="size-chart">
         <table>
           <caption>Size Chart</caption>
@@ -49,10 +76,10 @@
             <tr><th scope="col">Measurement (cm)</th><th scope="col">M</th><th scope="col">L</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Body length</th><td>70</td><td>72</td></tr>
-            <tr><th scope="row">Chest width</th><td>66</td><td>68</td></tr>
-            <tr><th scope="row">Shoulder width</th><td>60</td><td>62</td></tr>
-            <tr><th scope="row">Sleeve length</th><td>56</td><td>57</td></tr>
+            <tr><th scope="row">Body length 衣長</th><td>70</td><td>72</td></tr>
+            <tr><th scope="row">Chest width 胸圍</th><td>66</td><td>68</td></tr>
+            <tr><th scope="row">Shoulder width 肩寬</th><td>60</td><td>62</td></tr>
+            <tr><th scope="row">Sleeve length 袖長</th><td>56</td><td>57</td></tr>
           </tbody>
         </table>
       </div>
@@ -60,6 +87,14 @@
          <div>NTD 1080/件 (含運費)</div>
         <a class="action" href="https://docs.google.com/forms/d/e/1FAIpQLScylquLQziI1sxRQ_kGhl82LXl9d5veCCKqHrw-U_mIlMLjbg/viewform?usp=header">Buy it</a>
       </div>
+
+
+    <div id="imageModal" class="modal">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <img class="modal-content" id="modalImg" src="" alt="放大圖片">
+    </div>
+
+
     </section>
   </main>
 </body>
