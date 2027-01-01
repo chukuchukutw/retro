@@ -14,7 +14,7 @@ const pages = {
     action: 'Read the Travel Journal', next: 'travel'
   },
   travel: {
-    text: 'From Kichijoji Station, follow Nanaibashi Street to Inokashira Park. In winter, the afternoon sun filters through the branches onto the pond.',
+    text: 'Follow Nanaibashi Street to Inokashira Park. In winter, the afternoon sun filters through the branches onto the pond.',
     action: 'Visit the Music Room', next: 'music'
   },
   music: {
@@ -42,6 +42,7 @@ matchMedia('(max-width: 60rem)').addEventListener('change', () => drawer.close()
 
 const heroImage = document.querySelector('main > img');
 const lookbook = document.querySelector('.lookbook');
+const readingblock = document.querySelector('.readingblock');
 const shopImage = {
   src: heroImage.getAttribute('src'),
   alt: heroImage.alt,
@@ -67,6 +68,7 @@ function renderPage() {
   document.querySelector('h1').textContent = current === 'home' ? 'Grand Hotel Showa' : (page.title ?? label);
   document.querySelector('article p').textContent = page.text;
   lookbook.hidden = current !== 'cafe';
+  readingblock.hidden = current !== 'reading';
   const image = current === 'cafe' ? cafeImage : shopImage;
   heroImage.alt = image.alt;
   heroImage.width = image.width;
